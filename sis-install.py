@@ -39,6 +39,8 @@ import xml.etree.ElementTree as ET
 
 # configuration
 APP				= ""
+VERSION			= ""
+DATE			= ""
 DB_URL			= "http://"
 DB_TOP			= ".."
 DB_CONF			= "install.xml"
@@ -1797,7 +1799,7 @@ def update_installer(mon):
 
 
 # parse arguments
-parser = argparse.ArgumentParser(description="installer tool for %s" % APP)
+parser = argparse.ArgumentParser(description=f"installer tool for {APP}")
 parser.add_argument('--base', '-b',
 	help="select the database to use (default to " + DB_URL,
 	default=DB_URL)
@@ -1831,8 +1833,14 @@ parser.add_argument("--only-init", action="store_true",
 	help="initialize the database (if required) but do not install default packages")
 parser.add_argument("--makefile", action="store_true",
 	help="Build a makefile to build the modules.")
+parser.add_argument("--version", action="store_true",
+	help="Displays version of the installer.")
 parser.add_argument('packages', nargs='*', help="packages to install")
 args = parser.parse_args()
+
+if args.version:
+	print(f"{APP} installer V{VERSION} ({DATE})")
+	exit(0)
 
 if args.build_dir:
 	try:

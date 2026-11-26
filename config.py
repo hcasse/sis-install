@@ -11,7 +11,8 @@ import subprocess
 import sys
 import traceback
 
-VERSION = "0.1"
+VERSION = "1.0"
+DATE = ""
 STDOUT = None
 STDERR = None
 QUIET = False
@@ -72,7 +73,7 @@ def fatal(message, source=None, return_code=1):
 	if ANSI_STDERR:
 		sys.stderr.write(ERROR_ESC + 'ERROR: ' + PLAIN_ESC)
 	else:
-		sys.stderr.write('ERROR: ')		
+		sys.stderr.write('ERROR: ')
 	if source == None:
 		sys.stderr.write("%s\n" % message)
 	else:
@@ -131,7 +132,7 @@ def eval_arg(text, env):
 			res += '$'
 		else:
 			res += eval_var(found, env)
-		text = text[match.end():]  
+		text = text[match.end():]
 		match = VAR_RE.search(text)
 	return res + text
 
@@ -148,7 +149,7 @@ class ConfigException(Exception):
 
 	def __str__(self):
 		return self.msg
-	
+
 class ParseException(ConfigException):
 	"""Exception raised if there is a parsing error."""
 
@@ -368,7 +369,7 @@ class Check(Source):
 		return value
 
 	def error(self):
-		return self.failed.error() 
+		return self.failed.error()
 
 	def set_config(self, config):
 		Source.set_config(self, config)
@@ -635,7 +636,7 @@ class Comment(Command):
 		if self.comment != '':
 			out.write("# %s\n" % self.comment)
 		else:
-			out.write('\n')		
+			out.write('\n')
 
 class OSInfo(Command):
 
@@ -753,7 +754,7 @@ class MkDir(Command):
 				self.fatal(str(e))
 
 Command.declare('!mkdir', MkDir)
-	
+
 
 ###### Script parsing ######
 
@@ -783,7 +784,7 @@ def parse_var(num, line):
 		if type not in ['string', 'bool', 'int', 'path']:
 			fatal("unknown type %s" % type, source=num)
 		return (name, type, value, comment)
-		
+
 	except ValueError:
 		self.fatal("garbage here!")
 
@@ -878,7 +879,7 @@ def parse_script(path):
 					else:
 						break
 					l = l[1:]
-				
+
 				if l.startswith('!'):
 					match = SPACE_RE.search(l)
 					if match is None:
@@ -900,7 +901,7 @@ def parse_script(path):
 					command = Definition(name, type, action, comment)
 
 				command.set_config(config)
-				
+
 			commands.append(command)
 			command.set_source(path, num)
 
@@ -908,7 +909,7 @@ def parse_script(path):
 
 
 def run():
-	
+
 	# process arguments
 	parser = argparse.ArgumentParser(
 		prog="config",
@@ -958,7 +959,7 @@ def run():
 	with open(output_path, "w") as out:
 		for command in commands:
 			command.output(out)
-	
+
 	info("configuration generated in '%s'" % output_path)
 
 
@@ -968,4 +969,4 @@ if __name__ == '__main__':
 	sys.modules["config"] = sys.modules["__main__"]
 	run()
 
-	
+
